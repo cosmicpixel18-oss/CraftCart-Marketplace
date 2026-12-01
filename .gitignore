@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment files and secrets
+.env*
+!.env.example
+
+# Production builds
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db

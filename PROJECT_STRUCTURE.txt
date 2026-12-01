@@ -1,0 +1,26 @@
+CraftCart/
+  README.md
+  .gitignore
+  backend/
+    .env.example
+    package.json
+    scripts/seed.js
+    src/
+      server.js
+      middleware/ (authentication, roles, error handling)
+      models/ (User, Product, Cart, Order, Category)
+      routes/ (auth, users, products, artists, cart, orders, admin)
+      utils/token.js
+  frontend/
+    .env.example
+    package.json
+    index.html
+    vite.config.js
+    src/
+      main.jsx
+      App.jsx
+      api.js
+      styles.css
+      context/AuthContext.jsx
+      components/Common.jsx
+      pages/ (home, shop, product details, artists, auth, account, dashboards)

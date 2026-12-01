@@ -1,0 +1,14 @@
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export function Image({src,alt='',className=''}) {
+  const fallback='https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=80';
+  return <img className={className} src={src || fallback} alt={alt} onError={e=>{e.currentTarget.onerror=null;e.currentTarget.src=fallback;}}/>;
+}
+export function Header() {
+  const {user,logout}=useAuth();
+  return <header className="header"><Link className="brand" to="/">craft<span>cart.</span><small>made with heart</small></Link><nav><Link to="/products">Shop</Link><Link to="/artists">Artists</Link>{user&&<><Link to="/wishlist">Wishlist</Link><Link to="/cart">Cart</Link><Link to="/orders">Orders</Link></>}</nav><div className="nav-actions">{user?<><span className="hello">Hi, {user.name.split(' ')[0]}</span>{user.role==='artist'&&<Link className="btn btn-light btn-small" to="/artist">Studio</Link>}{user.role==='admin'&&<Link className="btn btn-light btn-small" to="/admin">Admin</Link>}<Link to="/profile" className="avatar-link">Profile</Link><button className="text-button" onClick={logout}>Log out</button></>:<><Link to="/login">Log in</Link><Link className="btn btn-primary btn-small" to="/register">Join CraftCart</Link></>}</div></header>;
+}
+export function Footer(){return <footer className="footer"><div className="brand">craft<span>cart.</span></div><p>Thoughtful finds, made by hand. Supporting independent creativity, one little treasure at a time.</p><small>© {new Date().getFullYear()} CraftCart · Student demonstration project · Fictional demo artists</small></footer>}
+export function ProductCard({product,onWishlist}){return <article className="product-card"><Link to={`/products/${product._id}`} className="product-photo"><Image src={product.imageUrl} alt={product.name}/><span className="photo-tag">{product.category}</span></Link><div className="product-info"><div className="product-artist">{product.artist?.name||'CraftCart artist'}</div><Link to={`/products/${product._id}`}><h3>{product.name}</h3></Link><div className="product-bottom"><strong>₹{Number(product.price).toLocaleString('en-IN')}</strong>{onWishlist&&<button className="heart" title="Add or remove wishlist" onClick={()=>onWishlist(product._id)}>♡</button>}</div></div></article>}
+export function Protected({children,roles}){const {user,loading}=useAuth();const nav=useNavigate();if(loading)return <div className="center-page">Loading CraftCart…</div>;if(!user){nav('/login');return null;}if(roles&&!roles.includes(user.role))return <div className="center-page"><h2>Access restricted</h2><p>This area is not available for your account.</p></div>;return children;}
+export function PageTitle({eyebrow,title,description}){return <div className="page-title"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{description&&<p>{description}</p>}</div>}
